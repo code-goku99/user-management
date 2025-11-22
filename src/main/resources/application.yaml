@@ -1,0 +1,19 @@
+server:
+  port: 8090
+  servlet:
+    context-path: /user-management
+
+spring:
+  application:
+    name: user-management
+  profiles:
+    active: dev
+  config:
+    import: "configserver:http://localhost:8071"
+
+management:
+  endpoints:
+    web:
+      base-path: /_manage
+      exposure:
+        include: "*"
