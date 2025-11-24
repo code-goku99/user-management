@@ -10,6 +10,29 @@ spring:
     active: dev
   config:
     import: "configserver:http://localhost:8071"
+  cloud:
+    bus:
+      enabled: true
+      id: ${spring.application.name}:${random.value}
+      destination: springCloudBus
+      trace:
+        enabled: true
+#    stream:
+#      bindings:
+#        input:
+#          destination: springCloudBus
+#          group: springCloudBusGroup-0   # <<< REQUIRED
+#        output:
+#          destination: springCloudBus
+#          group: springCloudBusGroup-0   # <<< REQUIRED
+#      kafka:
+#        binder:
+#          brokers: localhost:9092
+
+  kafka:
+    bootstrap-servers: localhost:9092
+
+#when running in terminal use this command ./gradlew bootRun --args="--server.port=8080 --spring.cloud.bus.id=user-management-8080"
 
 management:
   endpoints:
